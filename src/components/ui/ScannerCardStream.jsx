@@ -212,6 +212,12 @@ export const ScannerCardStream = ({
     window.addEventListener("touchend", handleMouseUp);
     cardLine.addEventListener("wheel", handleWheel, { passive: false });
 
+    const getCycleWidth = () => {
+      const firstCard = cardLine.querySelector('.card-wrapper');
+      const cardW = firstCard ? firstCard.offsetWidth : 540;
+      return Math.max(cardsData.length, 1) * (cardW + cardGap);
+    };
+
     const animate = (currentTime) => {
       const rawDelta = (currentTime - cardStreamState.current.lastTime) / 1000;
       const deltaTime = Math.min(Math.max(rawDelta, 0), 0.05);
@@ -223,12 +229,13 @@ export const ScannerCardStream = ({
         cardStreamState.current.position += cardStreamState.current.velocity * cardStreamState.current.direction * deltaTime;
       }
       
-      // Seamless train loop: wrap position within [-cycleWidth, 0)
+      // Seamless train loop: wrap position within [-activeCycleWidth, 0)
+      const activeCycleWidth = getCycleWidth();
       while (cardStreamState.current.position >= 0) {
-        cardStreamState.current.position -= cycleWidth;
+        cardStreamState.current.position -= activeCycleWidth;
       }
-      while (cardStreamState.current.position < -cycleWidth) {
-        cardStreamState.current.position += cycleWidth;
+      while (cardStreamState.current.position < -activeCycleWidth) {
+        cardStreamState.current.position += activeCycleWidth;
       }
       
       cardLine.style.transform = `translateX(${cardStreamState.current.position}px)`;
@@ -312,8 +319,8 @@ export const ScannerCardStream = ({
       <div className="absolute w-full h-[360px] flex items-center z-10 overflow-visible">
         <div ref={cardLineRef} className="flex items-center whitespace-normal cursor-grab select-none will-change-transform" style={{ gap: `${cardGap}px` }}>
           {cards.map((card, i) => (
-            <div key={`${card.id}-${i}`} className="card-wrapper relative w-[540px] h-[350px] shrink-0 hover:scale-[1.02] transition-transform duration-300">
-              <div className="card-normal card group absolute top-0 left-0 w-full h-full rounded-[15px] overflow-hidden bg-[#0F0F0F]/92 backdrop-blur-md shadow-[0_15px_40px_rgba(0,0,0,0.6)] border border-white/15 z-[2] [clip-path:inset(0_0_0_var(--clip-right,0%))] flex flex-col justify-between p-6 md:p-7 hover:bg-[#141414]/95 hover:border-[#D4FF00]/30 transition-colors duration-300">
+            <div key={`${card.id}-${i}`} className="card-wrapper relative w-[86vw] max-w-[540px] md:w-[540px] h-[330px] md:h-[350px] shrink-0 hover:scale-[1.02] transition-transform duration-300">
+              <div className="card-normal card group absolute top-0 left-0 w-full h-full rounded-[15px] overflow-hidden bg-[#0F0F0F]/92 backdrop-blur-md shadow-[0_15px_40px_rgba(0,0,0,0.6)] border border-white/15 z-[2] [clip-path:inset(0_0_0_var(--clip-right,0%))] flex flex-col justify-between p-5 md:p-7 hover:bg-[#141414]/95 hover:border-[#D4FF00]/30 transition-colors duration-300">
                 {card.node}
               </div>
               <div className="card-ascii card absolute top-0 left-0 w-full h-full rounded-[15px] overflow-hidden bg-charcoal-900/90 backdrop-blur-xl border border-violet-500/30 z-[1] [clip-path:inset(0_calc(100%-var(--clip-left,0%))_0_0)]">

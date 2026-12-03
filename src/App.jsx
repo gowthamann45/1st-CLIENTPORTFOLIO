@@ -53,39 +53,41 @@ function App() {
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const onTick = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(onTick);
 
     gsap.ticker.lagSmoothing(0);
 
-      const fakeProgressInterval = setInterval(() => {
-        setProgress(p => {
-          if (p >= 95) {
-            clearInterval(fakeProgressInterval);
-            setProgress(100);
-            
-            const tl = gsap.timeline({
-              onComplete: () => setIsReady(true)
-            });
-            
-            tl.to(lineRef.current, { scaleX: 1, duration: 0.5, ease: "power3.out" })
-              .to('.loader-text', { opacity: 0, duration: 0.4, stagger: 0.1, ease: "power2.in" })
-              .to(loaderRef.current, { 
-                clipPath: "inset(0% 0% 100% 0%)", 
-                duration: 1.4, 
-                ease: "expo.inOut" 
-              });
-            return 100;
-          }
-          return p + Math.floor(Math.random() * 15) + 5;
-        });
-      }, 40);
+    let currentProgress = 0;
+    const fakeProgressInterval = setInterval(() => {
+      currentProgress += Math.floor(Math.random() * 15) + 5;
+      if (currentProgress >= 95) {
+        clearInterval(fakeProgressInterval);
+        setProgress(100);
 
-      return () => {
-        lenis.destroy();
-        gsap.ticker.remove((time) => lenis.raf(time * 1000));
-      };
+        const tl = gsap.timeline({
+          onComplete: () => setIsReady(true)
+        });
+
+        tl.to(lineRef.current, { scaleX: 1, duration: 0.5, ease: "power3.out" })
+          .to('.loader-text', { opacity: 0, duration: 0.4, stagger: 0.1, ease: "power2.in" })
+          .to(loaderRef.current, {
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: 1.4,
+            ease: "expo.inOut"
+          });
+      } else {
+        setProgress(currentProgress);
+      }
+    }, 40);
+
+    return () => {
+      clearInterval(fakeProgressInterval);
+      lenis.destroy();
+      gsap.ticker.remove(onTick);
+    };
   }, [initialStandaloneProject]);
 
   useEffect(() => {

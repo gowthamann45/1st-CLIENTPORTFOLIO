@@ -4,7 +4,7 @@ export function About() {
   return (
     <div id="section-2" className="w-full h-[400vh] relative">
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-center">
-        <div className="w-full h-full flex items-center px-8 md:px-[10%] cinematic-vignette pointer-events-none">
+        <div className="w-full h-full flex items-center px-5 md:px-[10%] cinematic-vignette pointer-events-none">
         
         <div id="section-2-content" className="w-full flex flex-col md:flex-row justify-between items-center md:items-start pointer-events-auto max-w-[1400px] mx-auto gap-8 md:gap-16 pt-16 md:pt-0">
           
@@ -20,15 +20,15 @@ export function About() {
           </div>
 
           {/* RIGHT: Editorial Split with Glassmorphism */}
-          <div className="w-full md:w-[65%] bg-charcoal-900/40 backdrop-blur-md p-6 md:p-10 lg:p-12 rounded-2xl border border-white/5 shadow-2xl">
-            <h2 className="a-head font-display font-bold text-white mb-8 text-3xl sm:text-4xl md:text-5xl leading-tight">
+          <div className="w-full md:w-[65%] bg-charcoal-900/40 backdrop-blur-md p-5 md:p-10 lg:p-12 rounded-2xl border border-white/5 shadow-2xl">
+            <h2 className="a-head font-display font-bold text-white mb-4 md:mb-8 text-2xl sm:text-4xl md:text-5xl leading-tight">
               <span className="line-wrapper block"><span className="line-inner block text-white">BUILDING</span></span>
               <span className="line-wrapper block"><span className="line-inner block text-accent">WITH PURPOSE.</span></span>
               <span className="line-wrapper block mt-2 md:mt-4"><span className="line-inner block text-white">ENGINEERING</span></span>
               <span className="line-wrapper block"><span className="line-inner block text-accent">WITH PRECISION.</span></span>
             </h2>
             
-            <div className="a-para mb-10 text-body-editorial text-white/80 leading-relaxed text-sm md:text-base max-w-2xl">
+            <div className="a-para mb-5 md:mb-10 text-body-editorial text-white/80 leading-relaxed text-sm md:text-base max-w-2xl">
               <div className="line-wrapper block"><span className="line-inner block">To secure an entry-level Civil Engineer position where I can apply</span></div>
               <div className="line-wrapper block"><span className="line-inner block">my knowledge of <span className="text-white font-medium">structural design</span>, <span className="text-white font-medium">site supervision</span>, and</span></div>
               <div className="line-wrapper block"><span className="line-inner block"><span className="text-white font-medium">construction planning</span>. Eager to utilize my skills in <span className="text-accent font-medium">AutoCAD</span>,</span></div>

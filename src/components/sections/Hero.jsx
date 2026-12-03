@@ -4,7 +4,7 @@ export function Hero() {
   return (
     <div id="section-1" className="w-full h-[400vh] relative">
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-center">
-        <div className="w-full h-full flex flex-col justify-center px-8 md:px-[5%] cinematic-overlay pointer-events-none">
+        <div className="w-full h-full flex flex-col justify-center px-5 md:px-[5%] cinematic-overlay pointer-events-none">
 
           {/* LEFT / PRIMARY AREA (Asymmetric Layout) */}
           <div className="home-content w-full md:w-[50%] pointer-events-auto flex flex-col justify-center bg-charcoal-900/40 backdrop-blur-md border-r border-b border-white/5 p-6 md:p-8 rounded-2xl md:ml-12 mt-16 md:mt-0">
@@ -13,7 +13,7 @@ export function Hero() {
               <span className="text-micro block mb-1">CIVIL ENGINEERING</span>
             </div>
 
-            <h1 className="h-title text-5xl sm:text-6xl md:text-7xl lg:text-[100px] font-display font-bold text-white mb-6 -ml-1 leading-[0.9]">
+            <h1 className="h-title text-4xl sm:text-6xl md:text-7xl lg:text-[100px] font-display font-bold text-white mb-5 md:mb-6 -ml-1 leading-[0.9]">
               <span className="line-wrapper block"><span className="line-inner block text-white">IYYANATHAN</span></span>
             </h1>
 

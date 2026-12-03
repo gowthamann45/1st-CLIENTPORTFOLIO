@@ -13,6 +13,7 @@ import { Education } from './sections/Education';
 import { Contact } from './sections/Contact';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function ScrollManager({ canvasRef, lenisRef, isReady, onOpenProject }) {
   const containerRef = useRef(null);

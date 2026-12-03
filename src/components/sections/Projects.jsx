@@ -11,11 +11,11 @@ export function Projects({ onOpenProject }) {
   };
 
   return (
-    <div className="proj-container absolute inset-0 w-full h-screen max-h-screen flex flex-col justify-center items-center pointer-events-none opacity-0 overflow-hidden px-8 md:px-[5%] py-8">
-      <div className="proj-grid w-full max-w-[1200px] flex flex-col gap-6 md:gap-8">
+    <div className="proj-container absolute inset-0 w-full h-screen max-h-screen flex flex-col justify-start pt-20 md:pt-8 md:justify-center items-center pointer-events-none opacity-0 overflow-hidden px-5 md:px-[5%] py-4 md:py-8">
+      <div className="proj-grid w-full max-w-[1200px] flex flex-col gap-4 md:gap-8">
         
         {/* Header */}
-        <div className="flex items-end gap-3 md:gap-4 mb-6 md:mb-10 w-full">
+        <div className="flex items-end gap-3 md:gap-4 mb-2 md:mb-10 w-full">
           <span className="font-display text-4xl md:text-5xl font-black text-accent leading-none">05</span>
           <span className="font-display text-xl md:text-3xl font-bold text-white tracking-[0.2em] uppercase leading-none pb-0.5 md:pb-1">
             <span className="text-white/30 mr-2 md:mr-3">/</span> SELECTED PROJECTS
@@ -25,7 +25,7 @@ export function Projects({ onOpenProject }) {
         {/* Featured Project 01 */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-stretch">
           <div className="md:col-span-8 group interactive-hover tilt-card rounded-2xl overflow-hidden bg-black/50 backdrop-blur-sm border border-white/15 hover:border-accent/40 transition-colors duration-300" data-cursor="VIEW PROJECT">
-               <div className="h-full min-h-[250px] md:min-h-[300px] relative flex flex-col justify-end p-6 md:p-8 overflow-hidden">
+               <div className="h-full min-h-[190px] md:min-h-[300px] relative flex flex-col justify-end p-5 md:p-8 overflow-hidden">
                   <img
                     src="/projects/sustainable-ventilation.jpg"
                     alt="Sustainable Ventilation System"
@@ -85,7 +85,7 @@ export function Projects({ onOpenProject }) {
                </div>
           </div>
           <div className="md:col-span-8 group interactive-hover tilt-card rounded-2xl overflow-hidden order-1 md:order-2 bg-black/50 backdrop-blur-sm border border-white/15 hover:border-accent/40 transition-colors duration-300" data-cursor="VIEW PROJECT">
-               <div className="h-full min-h-[250px] md:min-h-[300px] relative flex flex-col justify-end p-6 md:p-8 overflow-hidden">
+               <div className="h-full min-h-[190px] md:min-h-[300px] relative flex flex-col justify-end p-5 md:p-8 overflow-hidden">
                   <img
                     src="/projects/binshell-housing.jpg"
                     alt="Binshell Home Construction Method"

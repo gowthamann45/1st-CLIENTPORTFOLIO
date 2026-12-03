@@ -3,18 +3,18 @@ import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 
 export function Contact() {
   return (
-    <div id="section-4-contact" className="contact-container absolute inset-0 w-full h-screen max-h-screen flex flex-col items-center justify-center pointer-events-none opacity-0 translate-y-10 blur-[5px] overflow-hidden px-8 md:px-[5%] py-8">
+    <div id="section-4-contact" className="contact-container absolute inset-0 w-full h-screen max-h-screen flex flex-col items-center justify-center pointer-events-none opacity-0 translate-y-10 blur-[5px] overflow-hidden px-5 md:px-[5%] py-6 md:py-8">
       <div className="text-center w-full max-w-4xl relative z-10 flex flex-col items-center">
 
-        <span className="text-[10px] md:text-xs font-mono text-white/50 block mb-6 md:mb-10 tracking-[0.3em] uppercase">07 / <span className="text-accent font-bold">CONTACT</span></span>
+        <span className="text-[10px] md:text-xs font-mono text-white/50 block mb-4 md:mb-10 tracking-[0.3em] uppercase">07 / <span className="text-accent font-bold">CONTACT</span></span>
 
-        <h2 className="c-title text-5xl sm:text-7xl md:text-[90px] font-display font-bold leading-[0.9] tracking-tight mb-12 md:mb-16 uppercase">
+        <h2 className="c-title text-4xl sm:text-7xl md:text-[90px] font-display font-bold leading-[0.9] tracking-tight mb-6 md:mb-16 uppercase">
           <span className="line-wrapper block"><span className="line-inner block text-white">LET'S BUILD</span></span>
           <span className="line-wrapper block"><span className="line-inner block text-white">SOMETHING</span></span>
           <span className="line-wrapper block"><span className="line-inner block text-accent">THAT LASTS.</span></span>
         </h2>
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12 mb-12 md:mb-16 max-w-2xl mx-auto w-full bg-charcoal-900/40 backdrop-blur-md border border-white/5 p-6 md:p-8 lg:p-10 rounded-3xl shadow-2xl">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-5 md:gap-12 mb-6 md:mb-16 max-w-2xl mx-auto w-full bg-charcoal-900/40 backdrop-blur-md border border-white/5 p-5 md:p-8 lg:p-10 rounded-3xl shadow-2xl">
 
           <div className="flex flex-col items-center md:items-start text-[10px] md:text-xs font-mono text-white/50 space-y-2 uppercase">
             <span className="tracking-[0.2em] text-white/80">DINDIGUL, INDIA</span>

@@ -23,11 +23,11 @@ export function Skills() {
   return (
     <div id="section-3" className="w-full h-[400vh] relative">
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-center">
-        <div className="w-full h-full flex items-center justify-center px-8 md:px-[5%] cinematic-vignette pointer-events-none">
-        <div id="section-3-content" className="w-full flex flex-col pointer-events-auto max-w-[1200px] mx-auto relative py-12 md:py-16">
+        <div className="w-full h-full flex items-center justify-center px-5 md:px-[5%] cinematic-vignette pointer-events-none">
+        <div id="section-3-content" className="w-full flex flex-col pointer-events-auto max-w-[1200px] mx-auto relative py-6 md:py-16">
           
           {/* Header */}
-          <div className="flex items-end gap-3 md:gap-4 mb-8 md:mb-12 w-full relative z-20">
+          <div className="flex items-end gap-3 md:gap-4 mb-4 md:mb-12 w-full relative z-20">
             <span className="font-display text-4xl md:text-5xl font-black text-accent leading-none">03</span>
             <span className="font-display text-xl md:text-3xl font-bold text-white tracking-[0.2em] uppercase leading-none pb-0.5 md:pb-1">
               <span className="text-white/30 mr-2 md:mr-3">/</span> ENGINEERING EXPERTISE

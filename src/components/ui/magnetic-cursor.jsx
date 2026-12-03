@@ -21,7 +21,10 @@ export const MagneticCursor = ({
 }) => {
   const cursorRef = useRef(null);
   const cursorStateRef = useRef(null);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  });
 
   const configRef = useRef({
     magneticFactor,
@@ -261,10 +264,14 @@ export const MagneticCursor = ({
       document.removeEventListener('mouseenter', handleMouseEnter);
       window.removeEventListener('click', handleClick);
       cleanupFunctions.forEach((cleanup) => cleanup());
+      if (cursorEl) {
+        gsap.killTweensOf(cursorEl);
+        gsap.set(cursorEl, { clearProps: 'all' });
+      }
     };
   }, [disableOnTouch, isTouchDevice, hoverPadding, hoverAttribute, cursorColor, shape]);
 
-  if (disableOnTouch && isTouchDevice) return <>{children}</>;
+  const hideCursor = disableOnTouch && isTouchDevice;
 
   const styles = {
     position: 'fixed',
@@ -284,8 +291,10 @@ export const MagneticCursor = ({
 
   return (
     <>
-      <div ref={cursorRef} className={`magnetic-cursor ${cursorClassName}`} style={styles} />
-      {children}
+      <React.Fragment key="magnetic-cursor-children">{children}</React.Fragment>
+      {!hideCursor && (
+        <div key="magnetic-cursor-el" ref={cursorRef} className={`magnetic-cursor ${cursorClassName}`} style={styles} />
+      )}
     </>
   );
 };
