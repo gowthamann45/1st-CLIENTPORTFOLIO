@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-ssr
+unused-assets-backup
+.git
+*.log
